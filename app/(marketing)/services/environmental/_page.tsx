@@ -1,3 +1,4 @@
+// @ts-nocheck — archived page, not a live route. Re-enable: rename to page.tsx.
 import type { Metadata } from "next";
 import { Container } from "@/components/Container";
 import { ServiceHero } from "@/components/ServiceHero";
