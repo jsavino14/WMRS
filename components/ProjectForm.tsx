@@ -6,7 +6,6 @@ type FormState = "idle" | "loading" | "success" | "error";
 
 const WHAT_OPTIONS = [
   "Equipment financing, rental, or repair",
-  "Tank removal, Phase II, or cleanup",
   "ESG and diversion reporting",
   "International catering waste",
   "Something else",

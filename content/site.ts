@@ -78,7 +78,7 @@ export const industries: readonly Industry[] = [
     icon: "commercial-property",
     paragraph: "Waste costs are passed through to tenants and rarely audited by anyone, which means billing errors flow straight to the people paying them without ever being questioned. Equipment charges for compactors removed years earlier are common on these accounts.",
     includes: "Office portfolios, mixed use, industrial parks, REITs, third party managers",
-    relatedServices: ["environmental", "temp-containers", "equipment", "waste-cost-savings"],
+    relatedServices: ["temp-containers", "equipment", "waste-cost-savings"],
   },
   {
     slug: "healthcare",
@@ -94,7 +94,7 @@ export const industries: readonly Industry[] = [
     icon: "manufacturing",
     paragraph: "Scrap metal, plastics, and clean cardboard have commodity value and routinely go out classified as general waste. Production volume moves year to year while container sizing and pickup frequency stay wherever they were set at contract inception.",
     includes: "Light and heavy manufacturing, 3PL and fulfillment, distribution centers, cold and dry storage",
-    relatedServices: ["equipment", "environmental", "esg-reporting", "waste-cost-savings"],
+    relatedServices: ["equipment", "esg-reporting", "waste-cost-savings"],
   },
   {
     slug: "aviation",
@@ -102,7 +102,7 @@ export const industries: readonly Industry[] = [
     icon: "aviation",
     paragraph: "Passenger volume generates waste continuously, and multiple operators share one site with no one entirely clear on who is paying for which container. International catering waste carries separate regulated handling requirements and separate pricing to go with it.",
     includes: "Airports, ground handlers, in flight catering, rail and bus terminals, transit authorities",
-    relatedServices: ["international-waste", "environmental", "equipment", "waste-cost-savings"],
+    relatedServices: ["international-waste", "equipment", "waste-cost-savings"],
   },
   {
     slug: "construction",
@@ -110,7 +110,7 @@ export const industries: readonly Industry[] = [
     icon: "construction",
     paragraph: "Temporary containers get ordered site by site at whatever rate is quoted that day, with no reference to what the same container costs across the rest of your projects. Mixed debris is billed as general waste when a large share of it is divertible at a lower rate.",
     includes: "General contractors, demolition, restoration, roofing, civil and infrastructure",
-    relatedServices: ["temp-containers", "portable-restrooms", "environmental", "waste-cost-savings"],
+    relatedServices: ["temp-containers", "portable-restrooms", "waste-cost-savings"],
   },
   {
     slug: "entertainment",
@@ -126,7 +126,7 @@ export const industries: readonly Industry[] = [
     icon: "education",
     paragraph: "Contracts run long with little competitive pressure applied at renewal, and recycling programs are set up once and rarely revisited. Volume falls to almost nothing over the summer while the billing continues at full schedule.",
     includes: "K-12 districts, private schools, colleges and universities, student housing",
-    relatedServices: ["temp-containers", "environmental", "esg-reporting", "equipment", "waste-cost-savings"],
+    relatedServices: ["temp-containers", "esg-reporting", "equipment", "waste-cost-savings"],
   },
 ] as const;
 
@@ -136,7 +136,9 @@ export const servicePages = [
   { slug: "international-waste", navLabel: "International Waste",  fullName: "International Catering Waste" },
   { slug: "equipment",           navLabel: "Equipment Financing",  fullName: "Equipment Financing, Rentals & Repairs" },
   { slug: "esg-reporting",       navLabel: "ESG Reporting",        fullName: "ESG & Diversion Reporting" },
-  { slug: "environmental",       navLabel: "Environmental",        fullName: "Tank Removal & Site Remediation" },
+  // PULLED 2026-10-28: Insurance review pending — environmental services not advertised.
+  // Re-enable: uncomment this line + rename app/(marketing)/services/environmental/_page.tsx → page.tsx.
+  // { slug: "environmental",       navLabel: "Environmental",        fullName: "Tank Removal & Site Remediation" },
   { slug: "portable-restrooms",  navLabel: "Portable Restrooms",   fullName: "Portable Restrooms" },
 ] as const;
 export type ServiceSlug = typeof servicePages[number]["slug"];
@@ -182,15 +184,16 @@ export const servicesGrid = [
     icon: "equipment",
     gridDescription: "Balers, compactors, and autoclaves. Financed directly, rented, or repaired.",
   },
-  {
-    slug: "environmental",
-    navLabel: "Environmental",
-    gridLines: ["Environmental &", "Remediation"],
-    fullName: "Tank Removal & Site Remediation",
-    href: "/services/environmental",
-    icon: "environmental",
-    gridDescription: "Phase II assessments, underground tank removal, and cleanups.",
-  },
+  // PULLED 2026-10-28: Insurance review pending — environmental services not advertised.
+  // {
+  //   slug: "environmental",
+  //   navLabel: "Environmental",
+  //   gridLines: ["Environmental &", "Remediation"],
+  //   fullName: "Tank Removal & Site Remediation",
+  //   href: "/services/environmental",
+  //   icon: "environmental",
+  //   gridDescription: "Phase II assessments, underground tank removal, and cleanups.",
+  // },
   {
     slug: "esg-reporting",
     navLabel: "ESG Reporting",
@@ -288,6 +291,8 @@ export const meta = {
     description:
       "Portable restrooms for job sites, events, and temporary operations, delivered and serviced on the same account as the rest of your waste program.",
   },
+  // PULLED 2026-10-28: Insurance review pending — environmental services not advertised.
+  // Kept here so _page.tsx compiles; nothing in the active site links to this.
   environmental: {
     title: "Tank Removal & Site Remediation",
     description:
@@ -366,7 +371,7 @@ export const clientLogos = [
 export const home = {
   hero: {
     h1: ["You're probably overpaying for trash.", "We'll prove it for free."],
-    sub: "WMRS reads the bill line by line, renegotiates the rate, and takes the billing and the service calls off your desk. Temporary containers, international waste, equipment financing, tank removals and reporting come with it. We split what we save you, 50/50. Find nothing and you owe nothing.",
+    sub: "WMRS reads the bill line by line, renegotiates the rate, and takes the billing and the service calls off your desk. Temporary containers, international waste, equipment financing, and reporting come with it. We split what we save you, 50/50. Find nothing and you owe nothing.",
     ctaPrimary: "Send us one invoice",
     ctaPrimaryHref: "/contact",
     ctaSecondary: "Call 914-485-1500",
