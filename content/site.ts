@@ -5,6 +5,16 @@
 
 // ─── Company ─────────────────────────────────────────────────────────────────
 
+export const emailSender = "WMRS <noreply@wmrservice.com>";
+
+// ─── Customer portal ──────────────────────────────────────────────────────────
+// Azure hostname — replace href with vanity domain when it goes live.
+
+export const portal = {
+  label: "WMRS Portal",
+  href:  "https://sim-apps-dps-a4b485a4825d48d2b782610f117b5785.azurewebsites.net/",
+} as const;
+
 export const company = {
   name: "WMRS",
   legalName: "Waste Management Reduction Services, LLC",
@@ -16,6 +26,19 @@ export const company = {
   /** Where temp container requests are forwarded via Resend */
   containerNotificationEmail: process.env.CONTAINER_NOTIFICATION_EMAIL ?? "[containers@wmrservice.com]",
   geography: "WMRS serves the United States and parts of Canada. [PLACEHOLDER - exact wording to be confirmed]",
+};
+
+// ─── Attachment rules ─────────────────────────────────────────────────────────
+// Single source of truth for file upload limits and accepted types.
+// InvoiceForm, ProjectForm, invoice-upload route, and project-request route all
+// read from here. Change once to update all four.
+
+export const attachmentRules = {
+  maxBytes:    10 * 1024 * 1024,
+  maxLabel:    "10 MB",
+  allowedMime: ["application/pdf", "image/png", "image/jpeg", "image/heic", "image/heif"] as string[],
+  typeLabel:   "PDF, PNG, JPG, or HEIC",
+  helperText:  "PDF, PNG, JPG, or HEIC. Max 10 MB.",
 };
 
 // ─── Section page arrays ──────────────────────────────────────────────────────

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "./Logo";
 import { Container } from "./Container";
-import { nav, company, servicePages } from "@/content/site";
+import { nav, company, servicePages, portal } from "@/content/site";
 import type { NavTopItem } from "@/content/site";
 import { useNavHover } from "./NavHoverContext";
 import { SectionTabStrip } from "./SectionTabStrip";
@@ -149,7 +149,7 @@ export function Nav() {
   // - On section pages below 768px: strip is hidden, so border shows normally
   const borderClass = scrolled
     ? isOnSectionPage
-      ? "border-b border-charcoal/10 md:border-b-0"
+      ? "border-b border-charcoal/10 xl:border-b-0"
       : "border-b border-charcoal/10"
     : "";
 
@@ -169,7 +169,7 @@ export function Nav() {
             </Link>
 
             {/* Desktop nav */}
-            <nav className="hidden md:flex items-center gap-1">
+            <nav className="hidden xl:flex items-center gap-1">
               {nav.map((item) => {
                 const active = isNavItemActive(item, pathname);
                 const baseClass = `flex items-center h-16 px-5 transition-colors duration-150 ${
@@ -227,7 +227,7 @@ export function Nav() {
 
             {/* Desktop CTA */}
             <div
-              className="hidden md:flex items-center gap-4"
+              className="hidden xl:flex items-center gap-4"
               onMouseEnter={() => closeImmediate()}
             >
               <a
@@ -242,11 +242,19 @@ export function Nav() {
               >
                 {NAV_CTA_LABEL}
               </Link>
+              <a
+                href={portal.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="border border-[#74202A] text-[#74202A] text-sm font-semibold px-4 py-2 hover:bg-[#74202A]/[0.06] transition-colors duration-150"
+              >
+                {portal.label}
+              </a>
             </div>
 
-            {/* Hamburger — mobile only */}
+            {/* Hamburger — below lg only */}
             <button
-              className="md:hidden flex items-center justify-center w-11 h-11 -mr-2 text-charcoal/70 hover:text-charcoal"
+              className="xl:hidden flex items-center justify-center w-11 h-11 text-charcoal/70 hover:text-charcoal"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
             >
@@ -260,13 +268,13 @@ export function Nav() {
 
       {/* Services sticky strip — desktop only, sticks directly below header on /services/* */}
       {isOnSectionPage && (
-        <div ref={stickyStripRef} className="hidden md:block sticky top-16 z-40">
+        <div ref={stickyStripRef} className="hidden xl:block sticky top-16 z-40">
           <SectionTabStrip pages={servicePages} basePath="/services" />
         </div>
       )}
 
       {/* State C: overlay strip — desktop only, slides down below header on non-section pages */}
-      <div className="hidden md:block">
+      <div className="hidden xl:block">
         <div
           ref={overlayStripRef}
           id="nav-section-strip"
@@ -304,7 +312,7 @@ export function Nav() {
 
       {/* Full-screen mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-white flex flex-col">
+        <div className="xl:hidden fixed inset-0 z-50 bg-white flex flex-col">
           {/* Header row */}
           <div className="flex-shrink-0 border-b border-charcoal/10">
             <Container>
@@ -315,7 +323,7 @@ export function Nav() {
                 <button
                   onClick={close}
                   aria-label="Close menu"
-                  className="flex items-center justify-center w-11 h-11 -mr-2 text-charcoal/70 hover:text-charcoal"
+                  className="flex items-center justify-center w-11 h-11 text-charcoal/70 hover:text-charcoal"
                 >
                   <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M4 4l12 12M16 4L4 16" strokeLinecap="round" />
@@ -419,6 +427,17 @@ export function Nav() {
                   >
                     Request a container
                   </Link>
+                </div>
+                <div className="pt-6 border-t border-charcoal/10 mt-6">
+                  <a
+                    href={portal.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={close}
+                    className="block w-full border border-[#74202A] text-[#74202A] text-sm font-semibold px-4 py-4 text-center hover:bg-[#74202A]/[0.06] transition-colors"
+                  >
+                    {portal.label}
+                  </a>
                 </div>
               </div>
             </Container>
