@@ -11,7 +11,7 @@ export const emailSender = "WMRS <noreply@wmrservice.com>";
 // Azure hostname — replace href with vanity domain when it goes live.
 
 export const portal = {
-  label: "WMRS Portal",
+  label: "Login",
   href:  "https://sim-apps-dps-a4b485a4825d48d2b782610f117b5785.azurewebsites.net/",
 } as const;
 
